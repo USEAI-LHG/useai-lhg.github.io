@@ -212,6 +212,8 @@ h1,h2{margin:0}a{color:inherit}img{display:block;width:100%;height:auto}[hidden]
 #say button:focus-visible,#tabs [data-k=o]:focus-visible,#ntc summary:focus-visible,#ntc .hu:focus-visible,#ntc .fo:focus-visible{outline-color:#cdb8ff}
 }
 #ntc .fo{font-size:calc(16px/var(--z,1))}
+.ss .hero #logo{filter:none;mix-blend-mode:difference}.ss #logo i{background:none}#logo canvas{display:block;width:100%;height:100%}
+@media(prefers-color-scheme:dark){.ss .hero #logo{mix-blend-mode:normal}}
 </style></head><body>
 <div id="home"><canvas id="gl" aria-hidden="true"></canvas><div id="tr"><a id="mb" href="#me">로그인</a></div><div id="tip" aria-hidden="true" hidden></div><button id="ham" type="button" aria-label="망치" hidden></button><div id="hq" role="dialog" aria-labelledby="hqT" hidden><b id="hqT">망치</b><p>다 부숴 버릴까?</p><div><button type="button" class="y">예</button><button type="button" class="n">아니요</button></div></div><a id="out" target="_blank" rel="noopener" hidden></a>
 <header class="hero"><h1 id="logo" role="img" aria-label="UseAI"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></h1></header>
@@ -703,6 +705,7 @@ const priv=()=>{mem.innerHTML=`<div class="wrap jn pv">${top('#me','뒤로')}<h1
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&CL.dirty)CL.sync()});if(!FB)$('#mb').hidden=true;else if(me)setTimeout(()=>CL.sync(),2500);
 $('#tr').insertAdjacentHTML('beforeend',shb('','UseAI'));
 const text=id=>new Promise((ok,no)=>{if(self.NV?.[id])return ok(self.NV[id]);const s=document.createElement('script');s.src=`novel/${id}.js`;s.onload=()=>ok(self.NV[id]);s.onerror=no;document.head.append(s)});
+if(self.SS=/SamsungBrowser/i.test(navigator.userAgent)&&!DM.matches){const m=new Image();m.onload=()=>{[...logo.children].forEach((e,i)=>{const c=document.createElement('canvas');c.width=1057;c.height=314;c.getContext('2d').drawImage(m,0,i*314,1057,314,0,0,1057,314);e.append(c)});document.documentElement.classList.add('ss')};m.src='logo5s.webp'}
 const look=self.relook=()=>{const r=$('#read');r.classList.toggle('night',nite());r.style.setProperty('--fs',nv.fs+'px');$('#rbar [data-a=n]').textContent=nite()?'낮':'밤';if(!r.hidden)document.body.style.background=nite()?'#15171a':'#fff'};
 async function read({n,c}){cr=null;const N=$('#rnav').firstElementChild.children;[c>1&&c-1,0,c<n.ch.length&&c+1].forEach((k,i)=>k===false?N[i].removeAttribute('href'):N[i].href='#novel/'+n.id+(k?'/'+k:''));$('#read').classList.remove('hide');$('#rbar a').href='#novel/'+n.id;$('#rbar a').textContent='‹ '+c+'화';info=false;$('#txt').innerHTML='';$('#rend').innerHTML='';look();let t;try{t=await text(n.id)}catch{$('#txt').textContent='글을 못 불러왔어요. 새로고침해 주세요.';return}
   if(state().id!==`#novel/${n.id}/${c}`)return;$('#txt').innerHTML=`<h1><small>${c}화</small>${n.ch[c-1]}</h1>`+t[c-1].map(p=>`<p>${p}</p>`).join('');
@@ -880,7 +883,7 @@ const chunk=(g,mat,pos,q,sc1,v,av)=>{g.computeBoundingBox();const c=g.boundingBo
   const c0=c.clone().multiplyScalar(sc1);m.scale.setScalar(sc1);m.position.copy(c.multiplyScalar(sc1).applyQuaternion(q)).add(pos);m.quaternion.copy(q);m.castShadow=m.receiveShadow=true;sc.add(m);const thin=z.x<z.y&&z.x<z.z?V(1,0,0):z.y<z.z?V(0,1,0):V(0,0,1),s={m,H,thin,v,av,still:0,own:true,c0,bp:pos.clone(),bq:q.clone()};S.push(s);return s};
 const chipG=new T.TetrahedronGeometry(1),chipM={};
 const chips=(p,col,n,pw=1)=>{const M=chipM[col]||(chipM[col]=new T.MeshStandardMaterial({color:col,roughness:.6}));for(let i=0;i<n;i++){const m=new T.Mesh(chipG,M),r=R(.014,.042);m.scale.set(r,r*R(.4,1),r*R(.6,1.5));m.position.copy(p);m.quaternion.setFromEuler(new T.Euler(R(0,6),R(0,6),R(0,6)));m.castShadow=true;sc.add(m);S.push({m,r:r*.5,v:V(R(-1.7,1.7)*pw,R(.8,3.4)*pw,R(-1,1.9)*pw),av:V(R(-9,9),R(-9,9),R(-9,9)),still:0,life:R(70,130)})}};
-const SHM=new T.MeshPhysicalMaterial({vertexColors:true,roughness:.42,clearcoat:.3,clearcoatRoughness:.2,side:T.DoubleSide}),INK=new T.MeshPhysicalMaterial({color:'#0b0b0b',roughness:.6,envMapIntensity:.35,clearcoat:.06,side:T.DoubleSide}),WDM=dm.clone(),inkc=()=>{INK.color.set(DM.matches?'#dfe1e4':'#0b0b0b');INK.envMapIntensity=DM.matches?.7:.35};inkc();DM.addEventListener('change',()=>{inkc();self.relook?.()});
+const SHM=new T.MeshPhysicalMaterial({vertexColors:true,roughness:.42,clearcoat:.3,clearcoatRoughness:.2,side:T.DoubleSide}),INK=new T.MeshPhysicalMaterial({color:'#0b0b0b',roughness:.6,envMapIntensity:.35,clearcoat:.06,side:T.DoubleSide}),WDM=dm.clone(),inkc=()=>{INK.color.set(DM.matches?'#dfe1e4':self.SS?'#8f9398':'#0b0b0b');INK.envMapIntensity=DM.matches||self.SS?.7:.35};inkc();DM.addEventListener('change',()=>{inkc();self.relook?.()});
 /* 물건 */
 const smashItem=(n,hit)=>{n.dead=1;n.m.visible=false;w.removeBody(n.b);n.m.updateMatrixWorld(true);const inv=n.m.matrixWorld.clone().invert(),Ps=[],a=V(),b=V(),M=new T.Matrix4,K=new T.Matrix3;let col='#999',big=0;
   n.m.traverse(o=>{if(!o.isMesh)return;M.multiplyMatrices(inv,o.matrixWorld);K.getNormalMatrix(M);const g=o.geometry,I=g.index,c=o.material.color,A=g.attributes.position,B2=g.attributes.normal;if(I.count>big){big=I.count;col='#'+c.getHexString()}
@@ -900,7 +903,7 @@ const smashLetter=(i,hx,hy)=>{LI[i].style.visibility='hidden';SM['l'+i]=1;const 
   const seeds=[],nn=i===4?5:9;for(let j=0;j<nn;j++){const p=Ps[Math.random()*Ps.length|0],a=Math.random(),b=Math.random()*(1-a);seeds.push([0,1,2].map(q=>q===2?0:p[0][q]*a+p[1][q]*b+p[2][q]*(1-a-b)))}
   const hit=pt(hx,hy),lh=hit.clone().sub(O).applyQuaternion(cam.quaternion.clone().invert()),t=Y.length()*.2;
   for(const cell of split(Ps,seeds)){const g=prism(cell,t);g.computeBoundingBox();const c=g.boundingBox.getCenter(V()),dx=c.x-lh.x,dy=c.y-lh.y,l=Math.hypot(dx,dy)||1;chunk(g,INK,O,cam.quaternion,1,V(dx/l*R(.5,1.7),dy/l*R(.3,1.2)+R(.2,1.1),R(.9,2.6)),V(R(-6,6),R(-6,6),R(-5,5))).of=i}
-  Q.dispose();chips(hit,DM.matches?'#d2d5d9':'#161616',10)};
+  Q.dispose();chips(hit,DM.matches?'#d2d5d9':self.SS?'#8f9398':'#161616',10)};
 /* 책상: 세 번까지는 금이 가고, 네 번째에 무너짐 */
 const crack=p=>{const P=[],y=.003+CR.length*.0012,n=6+(Math.random()*3|0),st=(a,b,w1,w2)=>{const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l;P.push(a[0]+nx*w1,y,a[1]+nz*w1,b[0]+nx*w2,y,b[1]+nz*w2,a[0]-nx*w1,y,a[1]-nz*w1,b[0]+nx*w2,y,b[1]+nz*w2,b[0]-nx*w2,y,b[1]-nz*w2,a[0]-nx*w1,y,a[1]-nz*w1)},z1=B.zf-.075,z0=B.zb+.02,lim=q=>[q[0],Math.max(z0,Math.min(z1,q[1]))];
   const run=(o,a,len,w0)=>{let c=o,k=w0;const m=4+(Math.random()*3|0);for(let i=0;i<m;i++){a+=R(-.55,.55);const l=len/m*R(.7,1.3),e=lim([c[0]+Math.cos(a)*l,c[1]+Math.sin(a)*l]),k2=i===m-1?.0015:k*.74;st(c,e,k,k2);if(w0>.012&&Math.random()<.45)run(e,a+(Math.random()<.5?-1:1)*R(.6,1.1),len*.4,k*.55);c=e;k=k2}};
