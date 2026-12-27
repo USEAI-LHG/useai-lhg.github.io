@@ -212,10 +212,9 @@ h1,h2{margin:0}a{color:inherit}img{display:block;width:100%;height:auto}[hidden]
 #say button:focus-visible,#tabs [data-k=o]:focus-visible,#ntc summary:focus-visible,#ntc .hu:focus-visible,#ntc .fo:focus-visible{outline-color:#cdb8ff}
 }
 #ntc .fo{font-size:calc(16px/var(--z,1))}
-.ss .hero #logo{filter:none;mix-blend-mode:difference}.ss #logo i{background:none}#logo canvas{display:block;width:100%;height:100%}
-@media(prefers-color-scheme:dark){.ss .hero #logo{mix-blend-mode:normal}}
+/* 삼성: 글자마다 하얀 판을 깔고(삼성이 까맣게 칠함) 그 판하고만 반대로 만든 뒤 글자 모양으로 오려 냄 → 뒤에 뭐가 있어도 색이 안 변함 */
+.ss .hero #logo{filter:none}.ss #logo i{isolation:isolate;background:#fff;-webkit-mask:url(logo5.webp) 0 calc(var(--i)*25%)/100% 500% no-repeat;mask:url(logo5.webp) 0 calc(var(--i)*25%)/100% 500% no-repeat}#logo canvas{display:block;width:100%;height:100%;mix-blend-mode:difference}
 #ntc .nb:not(.on)~.hu,#ntc .nb:not(.on)~.hm{display:none}
-.ss #logo canvas{position:absolute;inset:0}.ss #logo canvas+canvas{opacity:0;transition:opacity .5s}.ss.dy #logo canvas+canvas{opacity:1;transition:opacity .9s .15s}
 </style></head><body>
 <div id="home"><canvas id="gl" aria-hidden="true"></canvas><div id="tr"><a id="mb" href="#me">로그인</a></div><div id="tip" aria-hidden="true" hidden></div><button id="ham" type="button" aria-label="망치" hidden></button><div id="hq" role="dialog" aria-labelledby="hqT" hidden><b id="hqT">망치</b><p>다 부숴 버릴까?</p><div><button type="button" class="y">예</button><button type="button" class="n">아니요</button></div></div><a id="out" target="_blank" rel="noopener" hidden></a>
 <header class="hero"><h1 id="logo" role="img" aria-label="UseAI"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></h1></header>
@@ -710,7 +709,7 @@ const priv=()=>{mem.innerHTML=`<div class="wrap jn pv">${top('#me','뒤로')}<h1
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&CL.dirty)CL.sync()});if(!FB)$('#mb').hidden=true;else if(me)setTimeout(()=>CL.sync(),2500);
 $('#tr').insertAdjacentHTML('beforeend',shb('','UseAI'));
 const text=id=>new Promise((ok,no)=>{if(self.NV?.[id])return ok(self.NV[id]);const s=document.createElement('script');s.src=`novel/${id}.js`;s.onload=()=>ok(self.NV[id]);s.onerror=no;document.head.append(s)});
-if(self.SS=/SamsungBrowser/i.test(navigator.userAgent)&&!DM.matches){const m=new Image();m.onload=()=>{[...logo.children].forEach((e,i)=>{const c=document.createElement('canvas');c.width=1057;c.height=314;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(m,0,i*314,1057,314,0,0,1057,314);e.append(c);/* 공지 화면은 배경이 보라색이라, 빼도 회색이 남게 물들인 것을 하나 더 겹쳐 둠 */const v=c.cloneNode(),d=x.getImageData(0,0,1057,314),p=d.data;for(let k=0;k<p.length;k+=4){p[k]-=10;p[k+1]-=18;p[k+2]+=15}v.getContext('2d').putImageData(d,0,0);e.append(v)});document.documentElement.classList.add('ss')};m.src='logo5s.webp'}
+if(self.SS=/SamsungBrowser/i.test(navigator.userAgent)&&!DM.matches){const m=new Image();m.onload=()=>{[...logo.children].forEach((e,i)=>{const c=document.createElement('canvas');c.width=1057;c.height=314;const x=c.getContext('2d');x.fillStyle='#f0f0f0';x.fillRect(0,0,1057,314);x.drawImage(m,0,i*314,1057,314,0,0,1057,314);e.append(c)});document.documentElement.classList.add('ss')};m.src='logo5s.webp'}
 const look=self.relook=()=>{const r=$('#read');r.classList.toggle('night',nite());r.style.setProperty('--fs',nv.fs+'px');$('#rbar [data-a=n]').textContent=nite()?'낮':'밤';if(!r.hidden)document.body.style.background=nite()?'#15171a':'#fff'};
 async function read({n,c}){cr=null;const N=$('#rnav').firstElementChild.children;[c>1&&c-1,0,c<n.ch.length&&c+1].forEach((k,i)=>k===false?N[i].removeAttribute('href'):N[i].href='#novel/'+n.id+(k?'/'+k:''));$('#read').classList.remove('hide');$('#rbar a').href='#novel/'+n.id;$('#rbar a').textContent='‹ '+c+'화';info=false;$('#txt').innerHTML='';$('#rend').innerHTML='';look();let t;try{t=await text(n.id)}catch{$('#txt').textContent='글을 못 불러왔어요. 새로고침해 주세요.';return}
   if(state().id!==`#novel/${n.id}/${c}`)return;$('#txt').innerHTML=`<h1><small>${c}화</small>${n.ch[c-1]}</h1>`+t[c-1].map(p=>`<p>${p}</p>`).join('');
